@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف اللقطات | V A P O R C L I P S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Electrolize&display=swap" rel="stylesheet">
+    <style>
+        /* تعريف الألوان والثوابت للـ Vaporwave */
+        :root {
+            --bg-color-start: #1c002b; /* أرجواني داكن */
+            --bg-color-end: #0a0116; /* أسود/داكن جداً */
+            --neon-pink: #ff66d9; /* وردي نيون */
+            --neon-cyan: #00ffff; /* سماوي نيون */
+            --text-color: #f0f0f0;
+            --main-gradient: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+            --shadow-retro: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-cyan);
+            --font-titles: 'Electrolize', sans-serif;
+            --font-mono: 'Share Tech Mono', monospace;
+        }
+
+        /* ---------------------------------------------------- */
+        /* الخلفية المتحركة (الشبكة / Grid) */
+        /* ---------------------------------------------------- */
+        @keyframes flow {
+            from { background-position: 0% 0%; }
+            to { background-position: 100% 100%; }
+        }
+
+        body {
+            background-color: var(--bg-color-start);
+            color: var(--text-color);
+            font-family: var(--font-titles);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at center, #2e0047 1px, transparent 1px) 0 0 / 40px 40px,
+                linear-gradient(135deg, var(--bg-color-start) 0%, var(--bg-color-end) 100%);
+            background-size: 40px 40px, auto;
+            animation: flow 120s linear infinite; 
+            overflow-x: hidden;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* الهيدر والعناوين */
+        /* ---------------------------------------------------- */
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px 20px 20px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border-bottom: 5px solid var(--neon-pink);
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-pink);
+            transition: all 0.5s;
+        }
+
+        header h1:hover {
+            letter-spacing: 12px;
+            color: var(--neon-pink);
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        .player-logo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transition: transform 0.6s ease-in-out;
+            position: static; 
+            transform: none; 
+            margin-top: 20px; 
+        }
+
+        .player-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            padding: 50px 0 30px;
+            text-shadow: 2px 2px 0 #000;
+            border-bottom: 3px dashed rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        #story-title {
+            color: var(--neon-pink);
+        }
+
+        #online-title {
+            color: var(--neon-cyan);
+        }
+
+        .clips-section {
+            padding: 0 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .clips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            padding-bottom: 60px;
+        }
+
+        /* ---------------------------------------------------- */
+        /* تصميم عرض اللقطات - التعديلات الإبداعية (Glitch Effect & Neon Details) */
+        /* ---------------------------------------------------- */
+        
+        /* الأساس للبطاقة */
+        .clip-card {
+            background-color: #2a0b41;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 5px var(--neon-pink), 0 0 15px rgba(0, 0, 0, 0.9);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s, border-color 0.4s;
+            position: relative;
+            transform-style: preserve-3d; 
+            perspective: 1000px;
+            height: 0;
+            padding-bottom: 56.25%; 
+            display: block; 
+            z-index: 1;
+        }
+
+        /* تأثير النيون القوي والـ 3D عند التحويم */
+        .clip-card.story:hover {
+            transform: translateZ(25px) translateY(-5px) rotateX(1deg); 
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-pink);
+        }
+
+        .clip-card.online:hover {
+            transform: translateZ(25px) translateY(-5px) rotateX(1deg);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink), 0 0 30px var(--neon-cyan);
+        }
+
+        /* الإطار الحاوي للفيديو أو الصورة */
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: pointer;
+            /* تم التعديل */
+            pointer-events: auto;
+            z-index: 5;
+        }
+
+        /* الصورة المصغرة داخل الـ Placeholder - إضافة لمعان */
+        .video-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s, filter 0.5s;
+            filter: brightness(0.9) contrast(1.1);
+        }
+        
+        .clip-card:hover .video-placeholder img {
+             filter: brightness(1.1) contrast(1.2); /* إضاءة الصورة عند التحويم */
+        }
+
+        /* الإطار أو الفيديو نفسه بعد التشغيل */
+        .video-placeholder iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* تم التعديل */
+            z-index: 8; 
+            pointer-events: auto; 
+        }
+
+        /* زر التشغيل النيون */
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            opacity: 0.95;
+            transition: all 0.3s;
+            border: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan), inset 0 0 10px var(--neon-cyan);
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .play-button:hover {
+            transform: translate(-50%, -50%) scale(1.15);
+            box-shadow: 0 0 25px var(--neon-pink), 0 0 10px var(--neon-cyan), inset 0 0 15px var(--neon-pink);
+        }
+
+        /* شكل المثلث (أيقونة التشغيل) */
+        .play-button::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-top: 18px solid transparent;
+            border-bottom: 18px solid transparent;
+            border-left: 30px solid var(--neon-pink);
+            left: 55%;
+            transform: translateX(-50%);
+            text-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        /* عنوان اللقطة */
+        .clip-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            /* تم التعديل: تقليل البادينغ */
+            padding: 5px 15px;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--text-color);
+            /* تم التعديل: زيادة الـ z-index وضمان طبقة تداخل */
+            z-index: 15;
+            min-height: 30px; 
+            box-sizing: border-box;
+            font-family: var(--font-mono);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            transform: translateZ(1px); 
+        }
+        
+        /* شريط التمرير الوهمي (A E S T H E T I C) */
+        .clip-info::after {
+            content: '||| C H E C K S U M |||';
+            position: absolute;
+            top: 0;
+            right: 15px;
+            font-size: 0.7em;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: var(--font-mono);
+        }
+        
+        .clip-info h3 {
+            margin: 0;
+            font-size: 1.1em;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* تأثير التكسير/التشويش (Glitch Effect) عند التحويم على البطاقة */
+        .clip-card:hover .video-placeholder img {
+            animation: glitch 1s infinite alternate;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); filter: hue-rotate(5deg); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); filter: hue-rotate(-5deg); }
+            100% { transform: translate(0); }
+        }
+
+        /* إخفاء زر التشغيل عند النقر وتحميل الفيديو */
+        .video-placeholder[data-loaded="true"] .play-button {
+            display: none;
+        }
+
+        .video-placeholder[data-loaded="true"] img {
+            opacity: 0;
+        }
+        
+        /* ** الإضافة الجديدة: إخفاء شريط المعلومات عند تشغيل الفيديو لضمان الوصول للشريط السفلي ** */
+        .video-placeholder[data-loaded="true"] + .clip-info {
+             opacity: 0;
+             transition: opacity 0.3s;
+             pointer-events: none;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* الأزرار العائمة */
+        /* ---------------------------------------------------- */
+        
+        #dev-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px; 
+            z-index: 1000;
+            width: 70px;
+            height: 70px;
+            border-radius: 5px;
+            background-color: var(--neon-pink); 
+            color: #000; 
+            font-size: 1.8em;
+            line-height: 70px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--neon-pink);
+            border: 3px solid var(--neon-cyan);
+            transition: all 0.4s ease;
+        }
+        
+        #add-button {
+            position: fixed;
+            top: 30px;
+            left: 30px; 
+            z-index: 1000;
+            width: 150px;
+            height: 40px;
+            border-radius: 3px;
+            background: var(--main-gradient);
+            color: #000; 
+            font-size: 1.2em;
+            line-height: 40px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--neon-pink);
+            border: none;
+            transition: all 0.4s ease;
+            display: none;
+            font-family: var(--font-mono);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        #add-button:hover {
+            box-shadow: 0 0 30px var(--neon-cyan), 0 0 10px var(--neon-pink);
+            transform: scale(1.05);
+        }
+        
+        .dev-controls {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            position: absolute;
+            bottom: 0; 
+            width: 100%;
+            z-index: 10;
+        }
+
+        .dev-controls button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.8em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dev-controls button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        .edit-btn {
+            background-color: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .delete-btn {
+            background-color: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 5px var(--neon-pink);
+        }
+        
+        /* ---------------------------------------------------- */
+        /* نافذة الإضافة (Modal) */
+        /* ---------------------------------------------------- */
+
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1001; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(3px);
+            padding-top: 50px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #200533;
+            margin: 10% auto;
+            padding: 30px;
+            border: 3px solid var(--neon-pink);
+            box-shadow: 0 0 35px rgba(255, 102, 217, 0.9);
+            width: 80%;
+            max-width: 500px; 
+            border-radius: 10px;
+            position: relative;
+            animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: var(--neon-cyan);
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            font-family: var(--font-titles);
+        }
+
+        .modal-content label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: var(--neon-pink);
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+        }
+        
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            background-color: #381a50;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            transition: border-color 0.3s;
+        }
+
+        .modal-content input:focus, .modal-content select:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .modal-content button.action-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: var(--main-gradient);
+            color: #000;
+            border: none;
+            border-radius: 3px;
+            box-shadow: 0 0 15px var(--neon-pink);
+            font-family: var(--font-titles);
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-content button.action-btn:hover {
+             transform: translateY(-2px);
+             box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .close {
+            color: var(--neon-pink);
+            float: left;
+            font-size: 35px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            cursor: pointer;
+            transform: scale(1.1);
+        }
+
+        /* ---------------------------------------------------- */
+        /* الفوتر */
+        /* ---------------------------------------------------- */
+
+        footer {
+            text-align: center;
+            padding: 20px 0 5px;
+            background-color: rgba(0, 0, 0, 0.5);
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9em;
+            border-top: 2px solid var(--neon-cyan);
+            font-family: var(--font-mono);
+        }
+        
+        footer p:first-child {
+             margin-bottom: 5px;
+             padding-bottom: 10px;
+        }
+        
+        .copyright {
+            color: var(--neon-pink);
+            font-size: 0.8em;
+            padding-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>V A P O R C L I P S</h1>
+        <img src="1734733503291.jfif" 
+             alt="شعار اللاعب" 
+             class="player-logo">
+    </header>
+
+    <main>
+        
+        <section class="clips-section">
+            <h2 class="section-title" id="story-title">-- S T O R Y . M O D E --</h2>
+            <div class="clips-container" id="story-clips">
+                 </div>
+        </section>
+
+        <section class="clips-section">
+            <h2 class="section-title" id="online-title">-- O N L I N E . R A N K E D --</h2>
+            <div class="clips-container" id="online-clips">
+                 </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>البيانات تُجلب وتُحفظ في Firebase Firestore.</p>
+        <span class="copyright">© 2025 Gamer Clips Archive. واجهة زجاجية عصرية.</span>
+    </footer>
+    
+    <button id="dev-button" title="وضع المطور">🔑</button>
+
+    <button id="add-button" title="إضافة لقطة جديدة">أضف لقطة</button>
+
+    <div id="addClipModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModalBtn">&times;</span>
+            <h2 id="modal-title">إضافة لقطة جديدة</h2>
+            <form id="clipForm">
+                <input type="hidden" id="clipDocId"> 
+                <label for="clipTitle">عنوان اللقطة:</label>
+                <input type="text" id="clipTitle" required>
+
+                <label for="clipId">معرّف الفيديو (ID) يوتيوب:</label>
+                <input type="text" id="clipId" required placeholder="مثال: X0-oJqRjT0E">
+
+                <label for="clipThumbnail">رابط الصورة المصغرة (Thumbnail URL):</label>
+                <input type="url" id="clipThumbnail" required placeholder="مثال: https://i.ytimg.com/vi/ID/hqdefault.jpg">
+
+                <label for="clipCategory">الفئة:</label>
+                <select id="clipCategory" required>
+                    <option value="online">أونلاين تنافسي</option>
+                    <option value="story">تختيم/قصص</option>
+                </select>
+
+                <button type="submit" id="submitBtn" class="action-btn">حفظ في السحابة</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // ** منطق JavaScript **
+        
+        const DEV_PASSWORD = "123"; 
+        let isDevMode = false;
+
+        // إعدادات Firebase التي تم توفيرها
+          const firebaseConfig = {
+            apiKey: "AIzaSyCj8JFlZPN65A9BTwPab9FlRsI6mkhj-94",
+            authDomain: "gamerclips-d80ca.firebaseapp.com",
+            projectId: "gamerclips-d80ca",
+            storageBucket: "gamerclips-d80ca.firebasestorage.app",
+            messagingSenderId: "298680674923",
+            appId: "1:298680674923:web:0ab77595b6829cb1695f2e",
+            measurementId: "G-43PRWQC50K" 
+          };
+        
+        // تهيئة Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const CLIPS_COLLECTION = 'gamerClips'; 
+
+
+        const storyContainer = document.getElementById('story-clips');
+        const onlineContainer = document.getElementById('online-clips');
+        
+        const devButton = document.getElementById('dev-button');
+        const addButton = document.getElementById('add-button');
+        const modal = document.getElementById('addClipModal'); 
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const clipForm = document.getElementById('clipForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const modalTitle = document.getElementById('modal-title');
+        
+        const clipDocIdField = document.getElementById('clipDocId');
+        const clipTitleField = document.getElementById('clipTitle');
+        const clipIdField = document.getElementById('clipId');
+        const clipThumbnailField = document.getElementById('clipThumbnail');
+        const clipCategoryField = document.getElementById('clipCategory');
+
+
+        function createClipCard(clip) {
+            const card = document.createElement('div');
+            card.className = `clip-card ${clip.category}`;
+            
+            card.dataset.docId = clip.docId; 
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'video-placeholder';
+            placeholder.dataset.videoId = clip.id;
+            placeholder.title = clip.title; 
+
+            const img = document.createElement('img');
+            img.src = clip.thumbnail;
+            img.alt = clip.title;
+            img.loading = 'lazy'; 
+
+            const playBtn = document.createElement('div');
+            playBtn.className = 'play-button';
+
+            const title = document.createElement('div');
+            title.className = 'clip-info';
+            title.innerHTML = `<h3>${clip.title}</h3>`;
+            
+            if (isDevMode) {
+                const devControls = document.createElement('div');
+                devControls.className = 'dev-controls';
+                
+                const editBtn = document.createElement('button');
+                editBtn.className = 'edit-btn';
+                editBtn.textContent = 'تعديل';
+                editBtn.onclick = (e) => {
+                    e.stopPropagation(); 
+                    openEditModal(clip); 
+                };
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.textContent = 'حذف';
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation(); 
+                    deleteClip(clip.docId, clip.title);
+                };
+
+                devControls.appendChild(editBtn);
+                devControls.appendChild(deleteBtn);
+                card.appendChild(devControls);
+            }
+
+
+            placeholder.appendChild(img);
+            placeholder.appendChild(playBtn);
+            card.appendChild(placeholder);
+            card.appendChild(title);
+            
+            if (clip.category === 'story') {
+                storyContainer.prepend(card); 
+            } else if (clip.category === 'online') {
+                onlineContainer.prepend(card);
+            }
+        }
+
+        // دالة مخصصة لتحديث الأزرار فقط
+        function updateDevModeUI() {
+            // تحديث زر الإضافة
+            addButton.style.display = isDevMode ? 'flex' : 'none';
+
+            // تحديث زر المطور
+            if (isDevMode) {
+                devButton.textContent = '🔓';
+                devButton.style.backgroundColor = 'var(--neon-cyan)';
+                devButton.style.borderColor = 'var(--neon-pink)';
+            } else {
+                devButton.textContent = '🔑';
+                devButton.style.backgroundColor = 'var(--neon-pink)';
+                devButton.style.borderColor = 'var(--neon-cyan)';
+            }
+        }
+
+        function renderClips(clipsData) {
+            // لتجنب فقدان حالة وضع المطور عند إعادة العرض
+            const wasDevMode = isDevMode;
+            
+            storyContainer.innerHTML = '';
+            onlineContainer.innerHTML = '';
+            clipsData.forEach(createClipCard);
+            
+            // هذا التحديث الآن يتم داخل loadClips() وبعد تفعيل isDevMode مباشرة
+            // ولكن يجب أن نضمن تحديثه هنا أيضًا في حالة تم استدعاء renderClips مباشرة
+            if (wasDevMode !== isDevMode) { 
+               updateDevModeUI();
+            }
+        }
+
+        async function loadClips() {
+            // لا حاجة لاستدعاء updateDevModeUI() هنا، 
+            // حيث يتم ذلك في دالة devButton.onclick بعد التحقق من كلمة السر
+            // لضمان ظهور الزر فوراً قبل اكتمال جلب البيانات.
+            
+            storyContainer.innerHTML = '<p style="text-align: center; color: var(--neon-cyan); font-family: var(--font-mono);">L O A D I N G . . .</p>';
+            onlineContainer.innerHTML = '<p style="text-align: center; color: var(--neon-cyan); font-family: var(--font-mono);">L O A D I N G . . .</p>';
+            
+            try {
+                const snapshot = await db.collection(CLIPS_COLLECTION)
+                    .orderBy('createdAt', 'desc') 
+                    .get();
+
+                const clipsData = [];
+                snapshot.forEach(doc => {
+                    clipsData.push({...doc.data(), docId: doc.id});
+                });
+                
+                // يتم استدعاء renderClips هنا (لا تتضمن تحديث الأزرار)
+                storyContainer.innerHTML = '';
+                onlineContainer.innerHTML = '';
+                clipsData.forEach(createClipCard);
+
+            } catch (error) {
+                console.error("Error loading clips from Firestore:", error);
+                storyContainer.innerHTML = '<p style="color: var(--neon-pink); text-align: center; font-family: var(--font-mono);">E R R O R ! FAILED TO LOAD DATA.</p>';
+                onlineContainer.innerHTML = '<p style="color: var(--neon-pink); text-align: center; font-family: var(--font-mono);">E R R O R ! FAILED TO LOAD DATA.</p>';
+            }
+        }
+
+        clipForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!isDevMode) {
+                alert("يجب تفعيل وضع المطور لإضافة/تعديل اللقطات.");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الحفظ...';
+
+            const docId = clipDocIdField.value; 
+            const isEditing = !!docId;
+
+            const clipData = {
+                title: clipTitleField.value,
+                id: clipIdField.value.trim(),
+                thumbnail: clipThumbnailField.value,
+                category: clipCategoryField.value,
+            };
+            
+            try {
+                if (isEditing) {
+                    await db.collection(CLIPS_COLLECTION).doc(docId).update(clipData);
+                    alert(`UPDATE SUCCESS: "${clipData.title}"`);
+                } else {
+                    clipData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+                    await db.collection(CLIPS_COLLECTION).add(clipData);
+                    alert(`NEW ENTRY: "${clipData.title}"`);
+                }
+
+                loadClips();
+                modal.style.display = "none";
+                clipForm.reset(); 
+
+            } catch (error) {
+                console.error(`Error ${isEditing ? 'editing' : 'adding'} clip:`, error);
+                alert("ERROR: FAILED TO SAVE DATA.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = isEditing ? 'تعديل وحفظ' : 'حفظ في السحابة';
+            }
+        });
+
+        function openEditModal(clip) {
+            if (!isDevMode) return;
+            
+            modalTitle.textContent = 'تعديل اللقطة الحالية';
+            submitBtn.textContent = 'تعديل وحفظ';
+            
+            clipDocIdField.value = clip.docId; 
+            clipTitleField.value = clip.title;
+            clipIdField.value = clip.id;
+            clipThumbnailField.value = clip.thumbnail;
+            clipCategoryField.value = clip.category;
+            
+            modal.style.display = "block";
+        }
+        
+        async function deleteClip(docId, title) {
+            if (!isDevMode) return;
+
+            if (confirm(`WARNING: CONFIRM DELETE: "${title}"?`)) {
+                try {
+                    await db.collection(CLIPS_COLLECTION).doc(docId).delete();
+                    alert(`DELETED: "${title}" REMOVED.`);
+                    loadClips(); 
+                } catch (error) {
+                    console.error("Error removing document: ", error);
+                    alert("ERROR: FAILED TO DELETE DATA.");
+                }
+            }
+        }
+
+        addButton.onclick = function() {
+            if (!isDevMode) return; 
+
+            modalTitle.textContent = 'إضافة لقطة جديدة';
+            submitBtn.textContent = 'حفظ في السحابة';
+            clipDocIdField.value = ''; 
+            clipForm.reset();
+            modal.style.display = "block";
+        }
+        
+        // ** منطق وضع المطور **:
+        devButton.onclick = function() {
+            if (isDevMode) {
+                isDevMode = false;
+                updateDevModeUI();
+                loadClips(); 
+                modal.style.display = "none"; 
+                alert('DEVELOPER MODE DISABLED.');
+            } else {
+                const enteredPassword = prompt("INPUT KEY FOR ACCESS:");
+                
+                if (enteredPassword === DEV_PASSWORD) {
+                    isDevMode = true;
+                    updateDevModeUI();
+                    loadClips(); 
+                    alert('ACCESS GRANTED. DEV MODE ONLINE.');
+                } else if (enteredPassword !== null) {
+                    alert('ACCESS DENIED. INCORRECT KEY.');
+                }
+            }
+        }
+        // **********************
+
+        closeModalBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+        
+        window.addEventListener('load', () => {
+             modal.style.display = "none";
+        });
+
+        document.addEventListener('click', (e) => {
+            const placeholder = e.target.closest('.video-placeholder');
+            
+            if (placeholder && placeholder.dataset.videoId && placeholder.dataset.loaded !== 'true') {
+                const videoId = placeholder.dataset.videoId;
+                
+                const iframe = document.createElement('iframe');
+                // ** التعديل النهائي في رابط الفيديو **
+                iframe.setAttribute('src', `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&controls=1`);
+                iframe.setAttribute('frameborder', '0');
+                iframe.setAttribute('allow', 'autoplay; picture-in-picture');
+                iframe.setAttribute('allowfullscreen', '');
+
+                placeholder.innerHTML = ''; 
+                placeholder.appendChild(iframe);
+                
+                placeholder.dataset.loaded = 'true';
+            }
+        });
+
+        updateDevModeUI(); 
+        loadClips();
+    </script>
+
+</body>
+</html>
